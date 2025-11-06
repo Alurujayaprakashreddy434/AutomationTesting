@@ -16,12 +16,16 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 public class BaseTest {
 	public static WebDriver driver;
 	public static Properties prop = new Properties();
+	public static Properties loc = new Properties();
 	public static FileReader fr;
+	public static FileReader fr1;
 	@BeforeTest
 	public void setup() throws IOException {
 		if (driver == null) {
-			FileReader fr = new FileReader("D:\\playwright\\AutomationTesting\\src\\test\\resources\\configfiles\\config.properties");
+			fr = new FileReader(System.getProperty("user.dir")+"\\src\\test\\resources\\configfiles\\config.properties");
+			fr1 = new FileReader(System.getProperty("user.dir")+"\\src\\test\\resources\\configfiles\\locators.properties");
 			prop.load(fr);
+			loc.load(fr1);
 		}
 		if (prop.getProperty("browser").equalsIgnoreCase("chrome")) {
 			WebDriverManager.chromedriver().setup();
